@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prosperity Ops | AI Automation for Scalable Businesses</title>
+    <meta name="description" content="Custom AI automations that remove bottlenecks, cut costs, and scale revenue for service businesses.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --dark: #0f172a;
+            --gray-900: #1e293b;
+            --gray-700: #334155;
+            --gray-500: #64748b;
+            --gray-300: #cbd5e1;
+            --gray-100: #f1f5f9;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(180deg, var(--gray-100) 0%, var(--white) 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--dark);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray-700);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gray-700);
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: 2px solid var(--gray-300);
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-label {
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--dark);
+        }
+
+        /* Who This Is For */
+        .audience {
+            background: var(--gray-100);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin: 48px 0;
+        }
+
+        .audience-item {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--gray-900);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .audience-note {
+            font-size: 1.1rem;
+            color: var(--gray-700);
+            font-style: italic;
+            margin-top: 32px;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: var(--dark);
+            color: white;
+        }
+
+        .problem .section-title {
+            color: white;
+        }
+
+        .problem-list {
+            list-style: none;
+            margin: 40px 0;
+        }
+
+        .problem-list li {
+            padding: 16px 0;
+            padding-left: 32px;
+            position: relative;
+            font-size: 1.1rem;
+            color: var(--gray-300);
+            border-bottom: 1px solid var(--gray-700);
+        }
+
+        .problem-list li::before {
+            content: "×";
+            position: absolute;
+            left: 0;
+            color: #ef4444;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .problem-result {
+            margin-top: 40px;
+            font-size: 1.25rem;
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        /* Solution Section */
+        .solution-intro {
+            font-size: 1.25rem;
+            color: var(--gray-700);
+            margin-bottom: 48px;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .solution-item {
+            background: var(--gray-100);
+            padding: 28px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .solution-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .solution-note {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        /* How It Works */
+        .steps {
+            background: var(--gray-100);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 48px;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 64px;
+            height: 64px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 24px;
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .step p {
+            color: var(--gray-700);
+        }
+
+        /* What You Get */
+        .deliverables-list {
+            list-style: none;
+            margin: 40px 0;
+        }
+
+        .deliverables-list li {
+            padding: 16px 0;
+            padding-left: 36px;
+            position: relative;
+            font-size: 1.1rem;
+            color: var(--gray-900);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .deliverables-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .outcome {
+            background: var(--gray-100);
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+
+        .outcome h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .outcome p {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Why Us */
+        .why {
+            background: var(--gray-100);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .why-item {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .why-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .why-item p {
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        /* Pricing */
+        .pricing-card {
+            max-width: 500px;
+            margin: 48px auto 0;
+            background: var(--gray-100);
+            padding: 48px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .pricing-item {
+            margin-bottom: 24px;
+        }
+
+        .pricing-label {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            margin-bottom: 4px;
+        }
+
+        .pricing-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .pricing-note {
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+        }
+
+        .final-cta .section-title {
+            color: white;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .final-cta .spots {
+            color: var(--gray-300);
+            margin-top: 24px;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            color: var(--gray-300);
+            padding: 48px 0;
+            text-align: center;
+        }
+
+        footer .logo {
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        footer p {
+            margin-bottom: 24px;
+            color: var(--gray-500);
+        }
+
+        footer nav {
+            position: static;
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+
+        footer nav .container {
+            justify-content: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: var(--gray-500);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 80px 0;
+            }
+
+            .hero {
+                padding: 140px 0 80px;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Prosperity<span>Ops</span></div>
+            <a href="#audit" class="nav-cta">Book Free Audit</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Turn Broken Ops Into Predictable Profit — Without Hiring More People</h1>
+                <p>Prosperity Ops designs and installs custom AI automations that remove bottlenecks, cut costs, and scale revenue for service businesses.</p>
+                <div class="cta-group">
+                    <a href="#audit" class="btn-primary">Book a Free Ops Audit</a>
+                    <a href="#how" class="btn-secondary">See How It Works</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who This Is For -->
+    <section class="audience">
+        <div class="container">
+            <p class="section-label">Who This Is For</p>
+            <h2 class="section-title">Built for operators who are tired of chaos</h2>
+            <div class="audience-grid">
+                <div class="audience-item">Agencies</div>
+                <div class="audience-item">Consultants</div>
+                <div class="audience-item">SaaS & B2B Service Companies</div>
+                <div class="audience-item">Sales-Led Teams ($20k–$500k/mo)</div>
+            </div>
+            <p class="audience-note">If your growth depends on people remembering things → you're leaking money.</p>
+        </div>
+    </section>
+
+    <!-- The Problem -->
+    <section class="problem">
+        <div class="container">
+            <p class="section-label" style="color: #fbbf24;">The Problem</p>
+            <h2 class="section-title">Most businesses don't have a growth problem.<br>They have an operations problem.</h2>
+            <ul class="problem-list">
+                <li>Leads slip through cracks</li>
+                <li>Follow-ups depend on humans</li>
+                <li>Data lives in 6 tools that don't talk</li>
+                <li>Founders stuck in day-to-day execution</li>
+            </ul>
+            <p class="problem-result">Growth stalls. Stress rises. Margins shrink.</p>
+        </div>
+    </section>
+
+    <!-- The Solution -->
+    <section class="solution">
+        <div class="container">
+            <p class="section-label">The Solution</p>
+            <h2 class="section-title">Prosperity Ops installs revenue-critical automations in 14 days.</h2>
+            <p class="solution-intro">We replace manual ops with AI-driven workflows that run quietly in the background.</p>
+
+            <h3 style="margin-bottom: 24px; color: var(--gray-700);">What we automate:</h3>
+            <div class="solution-grid">
+                <div class="solution-item">
+                    <h4>Lead Management</h4>
+                    <p>Capture → qualification → follow-up</p>
+                </div>
+                <div class="solution-item">
+                    <h4>Sales Pipeline</h4>
+                    <p>CRM hygiene & deal progression</p>
+                </div>
+                <div class="solution-item">
+                    <h4>Client Onboarding</h4>
+                    <p>Delivery workflows & handoffs</p>
+                </div>
+                <div class="solution-item">
+                    <h4>Internal Reporting</h4>
+                    <p>Alerts & founder dashboards</p>
+                </div>
+            </div>
+            <p class="solution-note">No templates. No SaaS bloat. Built for your business.</p>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="steps" id="how">
+        <div class="container">
+            <p class="section-label">How It Works</p>
+            <h2 class="section-title">Three steps to automated ops</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Diagnose</h3>
+                    <p>We map your revenue, ops, and failure points.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Design</h3>
+                    <p>Custom AI workflows tailored to your stack.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Deploy</h3>
+                    <p>Automations go live. Your team keeps working.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You Get -->
+    <section class="deliverables">
+        <div class="container">
+            <p class="section-label">What You Get</p>
+            <h2 class="section-title">Everything you need to scale without chaos</h2>
+            <ul class="deliverables-list">
+                <li>Custom AI workflows (built for your tools)</li>
+                <li>Centralized ops dashboard</li>
+                <li>Documentation + handoff</li>
+                <li>Optional monthly optimization & monitoring</li>
+            </ul>
+            <div class="outcome">
+                <h4>Outcome</h4>
+                <p>Lower headcount stress. Faster response times. Higher close rates.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Prosperity Ops -->
+    <section class="why">
+        <div class="container">
+            <p class="section-label">Why Prosperity Ops</p>
+            <h2 class="section-title">Built for operators, not "AI tourists"</h2>
+            <div class="why-grid">
+                <div class="why-item">
+                    <h4>ROI-First Automation</h4>
+                    <p>If it doesn't pay, we don't build it.</p>
+                </div>
+                <div class="why-item">
+                    <h4>Done-For-You</h4>
+                    <p>Not DIY chaos. We handle implementation.</p>
+                </div>
+                <div class="why-item">
+                    <h4>Zero Lock-In</h4>
+                    <p>No long-term contracts. You own everything.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing">
+        <div class="container">
+            <p class="section-label">Pricing</p>
+            <h2 class="section-title">Simple, transparent pricing</h2>
+            <div class="pricing-card">
+                <div class="pricing-item">
+                    <p class="pricing-label">Build Fee</p>
+                    <p class="pricing-value">From $2,500</p>
+                </div>
+                <div class="pricing-item">
+                    <p class="pricing-label">Ongoing Optimization</p>
+                    <p class="pricing-value">Monthly Retainer (Optional)</p>
+                </div>
+                <p class="pricing-note">Exact pricing determined after your free audit.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="audit">
+        <div class="container">
+            <h2 class="section-title">Stop running your business on memory and Slack messages.</h2>
+            <a href="https://calendly.com/prosperityops" class="btn-primary" style="font-size: 1.25rem; padding: 20px 40px;">Book Your Free Ops Audit</a>
+            <p class="spots">Spots limited — we only onboard a few clients per month.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo">Prosperity<span>Ops</span></div>
+            <p>AI Automation for Scalable Businesses</p>
+            <div class="footer-links">
+                <a href="mailto:hello@prosperityops.com">Contact</a>
+                <a href="/privacy">Privacy</a>
+                <a href="/terms">Terms</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
